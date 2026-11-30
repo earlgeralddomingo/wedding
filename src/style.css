@@ -168,7 +168,6 @@ img {
   justify-content: center;
   overflow: hidden;
   padding: 65px 24px 40px;
-
   background:
     radial-gradient(
       ellipse at center,
@@ -176,7 +175,6 @@ img {
       #f9f6f0 58%,
       #ede5d8 100%
     );
-
   text-align: center;
 }
 
@@ -201,7 +199,7 @@ img {
   pointer-events: none;
 }
 
-/* INTRO ORNAMENT */
+/* ORNAMENT */
 
 .intro-ornament {
   position: relative;
@@ -253,24 +251,20 @@ img {
   letter-spacing: .04em;
 }
 
-/* ENVELOPE */
+/* ENVELOPE CONTAINER */
 
 .envelope-button {
   position: relative;
   z-index: 2;
-
+  isolation: isolate;
   width: min(380px, 82vw);
   height: 238px;
-
   padding: 0;
   border: 0;
   background: transparent;
-
   cursor: pointer;
   perspective: 1300px;
-
   overflow: visible;
-
   filter: drop-shadow(
     0 24px 25px rgba(75, 56, 36, .12)
   );
@@ -279,6 +273,8 @@ img {
 .envelope-button:disabled {
   cursor: default;
 }
+
+/* ENVELOPE BACK */
 
 .envelope-back {
   position: absolute;
@@ -293,7 +289,6 @@ img {
   position: absolute;
   top: 9px;
   left: 8%;
-
   z-index: 2;
 
   display: flex;
@@ -306,9 +301,9 @@ img {
 
   padding: 14px 10px;
 
-  background: #fffdf9;
-
   border: 1px solid rgba(190, 163, 128, .35);
+
+  background: #fffdf9;
 
   box-shadow:
     0 5px 20px rgba(65, 49, 31, .08),
@@ -316,8 +311,6 @@ img {
     inset 0 0 0 6px rgba(190, 163, 128, .16);
 
   will-change: transform;
-
-  transition: box-shadow .5s ease;
 }
 
 .letter-overline {
@@ -389,7 +382,6 @@ img {
   position: absolute;
   inset: 0;
   z-index: 3;
-
   background: #cbb697;
 
   clip-path: polygon(
@@ -537,12 +529,10 @@ img {
 
   transition:
     background .35s ease,
-    color .35s ease,
-    border-color .35s ease;
+    color .35s ease;
 }
 
 .continue-button:hover {
-  border-color: #756047;
   background: #756047;
   color: #fffaf1;
 }
@@ -579,8 +569,7 @@ img {
 @media (max-width: 480px) {
 
   .envelope-screen {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding: 65px 20px 40px;
   }
 
   .envelope-intro-copy h1 {
@@ -593,17 +582,24 @@ img {
   }
 
   .envelope-letter {
+    top: 9px;
+    left: 5%;
+    width: 90%;
     height: 202px;
     padding: 10px 8px;
   }
 
   .letter-overline {
-    font-size: 6px;
     margin-bottom: 9px;
+    font-size: 6px;
   }
 
   .letter-names {
     font-size: 33px;
+  }
+
+  .letter-divider {
+    margin: 11px 0;
   }
 
   .letter-caption {
@@ -611,6 +607,7 @@ img {
   }
 
   .letter-date {
+    margin-top: 11px;
     font-size: 17px;
   }
 
